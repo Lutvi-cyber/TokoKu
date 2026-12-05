@@ -1,0 +1,21 @@
+id_barang,nama,kategori,harga,stok
+B001,Beras Premium 5kg,Sembako,68000,40
+B002,Minyak Goreng 2L,Sembako,36000,55
+B003,Gula Pasir 1kg,Sembako,17500,80
+B004,Telur Ayam 1kg,Sembako,29000,35
+B005,Indomie Goreng,Makanan Instan,3500,300
+B006,Mie Sedaap Soto,Makanan Instan,3300,250
+B007,Pop Mie Ayam,Makanan Instan,6500,90
+B008,Aqua Botol 600ml,Minuman,4000,150
+B009,Teh Botol Sosro,Minuman,5500,120
+B010,Kopi Kapal Api Sachet,Minuman,1500,400
+B011,Susu Ultra 250ml,Minuman,6500,60
+B012,Sabun Mandi Lifebuoy,Kebersihan,4500,70
+B013,Shampoo Sunsilk Sachet,Kebersihan,1200,200
+B014,Deterjen Rinso 800g,Kebersihan,22000,30
+B015,Pasta Gigi Pepsodent,Kebersihan,12500,45
+B016,Chitato Sapi Panggang,Snack,11000,65
+B017,Oreo Original,Snack,9500,50
+B018,Tango Wafer,Snack,2500,110
+B019,Pulpen Standard,ATK,3000,100
+B020,Buku Tulis Sidu 38,ATK,5500,75
