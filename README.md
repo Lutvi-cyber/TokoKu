@@ -1,36 +1,66 @@
-# Inventaris Toko (UAS Pemrograman Terstruktur - SIF625204)
+# 🛒 TokoKu - Inventaris Toko
 
-Aplikasi desktop Python (Tkinter) untuk mengelola inventaris toko.
+Aplikasi desktop untuk mengelola inventaris toko, dibangun dengan **Python** dan **Tkinter**. Tampilannya dibuat seperti katalog online shop, lengkap dengan pencarian, filter, pengurutan, dan penyimpanan data permanen.
 
-## Menjalankan
-    python main.py                      # jalankan aplikasi
-    python -m unittest discover -v      # jalankan unit test (11 test)
+> Proyek UAS **Pemrograman Terstruktur** (SIF625204) - S1 Sistem Informasi, Semester Ganjil 2026/2027
 
-Python 3.8+ tanpa library tambahan (tkinter, csv, unittest bawaan).
+**Dibuat oleh:** [Nama Lengkap] | **NPM:** [NPM] | **Kelas:** [Kelas]
+**Video demo:** [link YouTube]
 
-## Struktur
-| Modul | Fungsi |
+## ✨ Fitur
+- Tampilan **kartu produk** (katalog) dan **tabel**, bisa dialihkan dengan satu klik
+- **Pencarian** berdasarkan nama, ID, dan kategori
+- **Filter** kategori dan rentang harga
+- **Pengurutan** (merge sort buatan sendiri) berdasarkan nama, harga, atau stok
+- **CRUD**: tambah, ubah, hapus barang dengan validasi input
+- Badge status stok: Tersedia, Stok menipis, Habis
+- Data tersimpan permanen di file CSV
+
+## 🚀 Cara Menjalankan
+Membutuhkan Python 3.8+ (tanpa library tambahan).
+
+```bash
+git clone https://github.com/[username]/inventaris-toko.git
+cd inventaris-toko
+python main.py
+```
+
+Menjalankan unit test:
+
+```bash
+python -m unittest discover -v
+```
+
+## 📁 Struktur Proyek
+| File | Fungsi |
 |---|---|
-| main.py | entry point |
-| inventaris/ui.py | class FormBarang & AplikasiInventaris (tampilan toko online: kartu produk + tabel) |
-| inventaris/services.py | class InventarisService (CRUD, filter **kwargs, total *args, search, sort) |
-| inventaris/models.py | dataclass Barang |
-| inventaris/algorithms.py | merge sort, bubble sort (versi awal), linear & binary search |
-| inventaris/storage.py | baca/tulis CSV dengan `with open()` ('r','w','a') |
-| inventaris/validasi.py | raise ValueError & assert |
-| tests/test_services.py | unittest |
+| `main.py` | Entry point aplikasi |
+| `inventaris/ui.py` | Antarmuka Tkinter (class `AplikasiInventaris`, `FormBarang`) |
+| `inventaris/services.py` | Logika data (class `InventarisService`): CRUD, filter `**kwargs`, total `*args`, cari, urut |
+| `inventaris/models.py` | Dataclass `Barang` |
+| `inventaris/algorithms.py` | Merge sort, bubble sort, linear search, binary search |
+| `inventaris/storage.py` | Baca/tulis CSV dengan `with open()` |
+| `inventaris/validasi.py` | Validasi dengan `raise` dan `assert` |
+| `tests/test_services.py` | Unit test (11 fungsi uji) |
+| `data/data.csv` | Data barang (20 item) |
 
-## Fitur UI
-Header pencarian besar, sidebar kategori + filter harga, kartu statistik, katalog kartu produk (responsif, bisa di-scroll) dan mode Tabel (klik header untuk sort, klik ganda untuk ubah), dropdown urutan, dialog form dengan ID otomatis dan pesan error inline, badge status stok (Tersedia / Stok menipis / Habis).
+## 🗂️ Data
+File `data/data.csv` dengan kolom `id_barang, nama, kategori, harga, stok`. Berisi 20 barang dalam 6 kategori: Sembako, Makanan Instan, Minuman, Kebersihan, Snack, dan ATK.
 
-## Data
-CSV `data/data.csv`, kolom: `id_barang, nama, kategori, harga, stok` (20 barang, 6 kategori: Sembako, Makanan Instan, Minuman, Kebersihan, Snack, ATK). Perubahan lewat UI otomatis tersimpan.
-
-## Tabel Refactoring
+## 🔧 Tabel Refactoring
 | No | Sebelum | Sesudah | Alasan |
 |---|---|---|---|
-| 1 | Pengurutan bubble sort O(n^2) | merge sort O(n log n), stabil, dengan parameter `key` lambda & `reverse` | Lebih cepat untuk data besar, satu fungsi untuk semua kolom |
-| 2 | Pencarian linear per kolom terpisah (nama, ID, kategori) | `linear_search(data, kata, *fields)` satu fungsi memakai *args; `binary_search` tersedia untuk data terurut | Hilangkan duplikasi, mudah ditambah kolom |
-| 3 | Logika data (CRUD, filter, hitung) di dalam class UI | Dipisah ke `InventarisService`, UI hanya memanggil | Bisa diuji tanpa UI, tanggung jawab jelas |
-| 4 | Validasi input tersebar di UI | Dipusatkan di `validasi_barang()` | Aturan tunggal, tidak duplikat |
+| 1 | Bubble sort O(n²) | Merge sort O(n log n) dengan `key` lambda dan `reverse` | Lebih cepat dan satu fungsi untuk semua kolom |
+| 2 | Pencarian terpisah per kolom | `linear_search(data, kata, *fields)` | Hilangkan duplikasi kode |
+| 3 | Logika data di dalam class UI | Dipisah ke `InventarisService` | Bisa diuji tanpa UI |
+| 4 | Validasi tersebar | Dipusatkan di `validasi_barang()` | Aturan tunggal |
 | 5 | Filter dengan banyak parameter posisional | `filter(**kwargs)` | Parameter opsional fleksibel |
+
+## 📸 Tampilan
+![Mode Kartu](screenshots/kartu.png)
+![Mode Tabel](screenshots/tabel.png)
+
+## 🧪 Hasil Unit Test
+```
+Ran 11 tests ... OK
+```
